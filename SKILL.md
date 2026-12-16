@@ -2,42 +2,49 @@
 name: dazheng-video-script
 description: >-
   Write Douyin running-training video scripts in 大正爱跑步 style with real-person
-  cast voices and comedy beats. Use when creating 大正 video scripts, outdoor
-  training dialogues, role scripts for 大正/大霞/昊哥/小赵/小杰/黑土豆/小强, or
-  when the user asks to simulate their speaking style for new content.
+  cast voices, comedy beats, and corpus-distilled narrative skeletons (race,
+  plateau training, family). Use when creating 大正 video scripts, outdoor
+  training dialogues, role scripts for 大正/大霞/昊哥/小赵/小杰/黑土豆/小强/小土豆,
+  simulating their speaking style, or applying 大正风格提炼.
 disable-model-invocation: true
 ---
 
 # 大正视频脚本创作
 
-为「大正爱跑步」账号创作可拍、可演的分角色脚本。核心不是正经带练旁白，而是**训练口令 + 有活情节**。
+为「大正爱跑步」账号创作可拍、可演的分角色脚本。核心不是正经带练旁白，而是**训练口令 + 有活情节 + 「没有白练的」收束**。
+
+语料结论摘要：赛事叙事在库里最多；真正辨识度靠有活对白。新写训练片必须刻意加桥段，否则像通用跑者。
 
 ## 何时启用
 
-- 用户要写大正训练/备赛/赛前赛后视频脚本
-- 要模拟大正、大霞、昊哥、小赵、小杰、黑土豆、小强对话
+- 用户要写大正训练/备赛/赛前赛后/高原/家庭视频脚本
+- 要模拟大正、大霞、昊哥、小赵、小杰、黑土豆、小强、小土豆对话
 - 要把已有文案改成「他们那种搞笑带练」
+- 用户提到大正风格提炼、有活、没有白练
 
 ## 必读参考（按需打开）
 
-1. [cast-and-voice.md](cast-and-voice.md) — 角色卡 + 说话风格（先读）
-2. [comedy-beats.md](comedy-beats.md) — 固定搞笑桥段 / 有活套路
-3. [examples.md](examples.md) — 合格完整脚本样例
-4. [cast.json](cast.json) — 机器可读角色与词表
+1. [style-distill.md](style-distill.md) — **风格提炼 / 品类骨架**（先读结论）
+2. [cast-and-voice.md](cast-and-voice.md) — 角色卡 + 说话风格
+3. [comedy-beats.md](comedy-beats.md) — 固定搞笑桥段 / 有活套路
+4. [examples.md](examples.md) — 合格完整脚本样例
+5. [cast.json](cast.json) — 机器可读角色与词表
 
-源语料（本机，可选对照）：`C:\Users\Administrator\cursor\douyin-test\transcripts\*.roles.md`
+源语料（本机，可选对照）：`C:\Users\Administrator\cursor\douyin-test\transcripts\*.roles.md`  
+分析早报：`douyin-test\analysis\MORNING_REPORT.md`、`NEW30_MORNING_REPORT.md`
 
 ## 创作流程
 
 复制进度：
 
 ```
-- [ ] 1. 定课表（热身 / 主课 / 间歇 / 放松）
-- [ ] 2. 选 2–4 个「有活」桥段（见 comedy-beats.md）
-- [ ] 3. 定出场人与每人功能位
-- [ ] 4. 按角色口吻写对白（见 cast-and-voice.md）
-- [ ] 5. 用下方模板输出
-- [ ] 6. 自检：有活、口吻、课表、可拍
+- [ ] 1. 定品类骨架（训练有活 / 赛事 / 高原 / 家庭，见 style-distill.md）
+- [ ] 2. 定课表或赛事情节点（热身 / 主课 / 间歇 / 放松 或 目标→过程→结果）
+- [ ] 3. 选 2–4 个「有活」桥段（训练片必选；见 comedy-beats.md）
+- [ ] 4. 定出场人与每人功能位
+- [ ] 5. 按角色口吻写对白（见 cast-and-voice.md）
+- [ ] 6. 用下方模板输出
+- [ ] 7. 自检：有活、口吻、课表、没有白练、可拍
 ```
 
 ### 1. 定训练课表
@@ -76,16 +83,18 @@ disable-model-invocation: true
 | 小杰 | 短跟速、贴弯道、少独白 |
 | 黑土豆 | 领速；「好滴」；被使唤 |
 | 小强 | 一句自嘲卸责 |
+| 小土豆 | 孩子进步戏；大正旁述为主，孩子少台词 |
 | 跑友 | 观众称呼，不做固定演员 |
 
 **提到某人 ≠ 此人在说话。** 「跑友们好」归大正，不归旁白。
 
 ### 4. 口吻硬规则
 
-- 大正：口语松（啊/呢/哎）、术语密（配速/强度/PB）、点名队友、可长可碎
+- 大正：口语松（啊/呢/哎）、术语密（配速/强度/PB）、点名队友、可长可碎；常损「还是太年轻啊」
 - 禁止播音腔、鸡汤长演讲、SPEAKER_00
 - 小杰原片几乎无独立长台词 → 只给短句，勿脑补人设
 - 黑土豆/小赵多数是被点名 → 本人台词要短
+- 赛事片可少对白，但训练片缺少有活 = 失败（见 style-distill.md）
 
 详细例句见 [cast-and-voice.md](cast-and-voice.md)。
 
@@ -130,12 +139,14 @@ disable-model-invocation: true
 
 ## 自检清单
 
-- [ ] 有具体配速/组数，不是空喊加油
-- [ ] 至少 2 个有活桥段，不是纯带练
+- [ ] 品类骨架对（训练/赛事/高原/家庭），不是乱拼
+- [ ] 训练片有具体配速/组数；赛事片有目标→结果→感谢
+- [ ] 训练片至少 2 个有活桥段，不是纯带练
 - [ ] 每人句子符合本人风格长度与功能
 - [ ] 大正主导；其他人短接或被点名
 - [ ] 结尾有「没有白练的」或等价收束（可变形）
 - [ ] 可直接给演员对口型 / 可分镜
+- [ ] 未把薄 OCR/Whisper 乱码当金句照搬
 
 ## 不要做
 
@@ -143,3 +154,4 @@ disable-model-invocation: true
 - 不要给小杰/黑土豆大段独白
 - 不要把「霞教练」和「大霞」拆成两个人
 - 不要忽略搞笑：正经过关 ≠ 大正视频
+- 不要用未校对的自动转录原文当台词（尤其 NEED_REVIEW）
